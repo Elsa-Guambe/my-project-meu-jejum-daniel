@@ -1,0 +1,1320 @@
+ 
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #F8F5EF;
+  color: #493A2B;
+}
+
+/* ESTRUTURA DA APLICAÇÃO */
+
+.aplicacao {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.menu-lateral {
+  width: 260px;
+  min-height: 100vh;
+  background-color: #493A2B;
+  color: #F8F5EF;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-lateral h2 {
+  font-size: 23px;
+  margin-bottom: 45px;
+}
+
+.menu-lateral > p {
+  color: #C5B49D;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* BOTÕES DO MENU */
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #F8F5EF;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.menu-item:hover,
+.menu-item.ativo {
+  background-color: #725B42;
+}
+
+/* RODAPÉ DO MENU */
+
+.menu-rodape {
+  margin-top: auto;
+  border-top: 1px solid #756653;
+  padding-top: 20px;
+  color: #D2B48C;
+  font-size: 13px;
+}
+
+.menu-rodape small {
+  color: #C5B49D;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.conteudo {
+  flex: 1;
+  padding: 45px;
+  min-width: 0;
+}
+
+/* PÁGINA INICIAL */
+
+.inicio {
+  max-width: 750px;
+  margin: 50px auto;
+  text-align: left;
+}
+
+.apresentacao h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.apresentacao h2 {
+  color: #94764F;
+  font-size: 24px;
+}
+
+.apresentacao p {
+  color: #756653;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* VERSÍCULO */
+
+.versiculo {
+  background-color: #EAE0D1;
+  padding: 30px;
+  border-radius: 12px;
+  margin: 35px 0;
+}
+
+.versiculo p {
+  font-size: 23px;
+  font-style: italic;
+}
+
+.versiculo span {
+  color: #94764F;
+  font-size: 14px;
+}
+
+/* BOTÃO PRINCIPAL */
+
+.inicio-acao button {
+  background-color: #94764F;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 15px 25px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.inicio-acao button:hover {
+  background-color: #725B42;
+}
+
+/* OUTRAS SECÇÕES */
+
+.conteudo > section {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 850px;
+}
+
+.conteudo > section h1 {
+  color: #493A2B;
+}
+
+.conteudo > section p {
+  color: #756653;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+  .aplicacao {
+    flex-direction: column;
+  }
+
+  .menu-lateral {
+    width: 100%;
+    min-height: auto;
+    padding: 20px;
+  }
+
+  .menu-lateral h2 {
+    margin-bottom: 20px;
+  }
+
+  .menu-lateral nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menu-rodape {
+    margin-top: 20px;
+  }
+
+  .conteudo {
+    padding: 22px;
+  }
+
+  .inicio {
+    margin: 25px auto;
+  }
+
+  .apresentacao h1 {
+    font-size: 30px;
+  }
+}
+
+
+/* CALENDÁRIO DOS 21 DIAS */
+
+.calendario-pagina {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calendario-cabecalho {
+  margin-bottom: 30px;
+}
+
+.etiqueta {
+  color: #94764F;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.calendario-cabecalho h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.calendario-cabecalho > p:last-child {
+  color: #756653;
+}
+
+/* CARTÕES DOS DIAS */
+
+.dias-calendario {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.dia-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #E4D9C9;
+  border-radius: 10px;
+  color: #493A2B;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dia-card span {
+  color: #94764F;
+  font-size: 12px;
+}
+
+.dia-card strong {
+  font-size: 14px;
+}
+
+.dia-card:hover {
+  border-color: #94764F;
+  transform: translateY(-2px);
+}
+
+.dia-card.selecionado {
+  background-color: #493A2B;
+  color: white;
+  border-color: #493A2B;
+}
+
+.dia-card.selecionado span {
+  color: #D2B48C;
+}
+
+/* DETALHE DA LEITURA */
+
+.leitura-detalhe {
+  background: #EAE0D1;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.leitura-detalhe h2 {
+  font-size: 25px;
+  margin: 12px 0 25px;
+}
+
+.passagem-biblica,
+.reflexao {
+  background: #F8F5EF;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.passagem-biblica span,
+.reflexao span {
+  color: #94764F;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.passagem-biblica h3 {
+  margin-top: 10px;
+}
+
+.reflexao p {
+  margin-top: 10px;
+  line-height: 1.8;
+  color: #756653;
+}
+
+/* ADAPTAÇÃO PARA TELEMÓVEIS */
+
+@media (max-width: 700px) {
+  .dias-calendario {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .calendario-cabecalho h1 {
+    font-size: 25px;
+  }
+
+  .leitura-detalhe {
+    padding: 20px;
+  }
+}
+
+
+/* =================================
+   CHECKLIST DIÁRIA
+================================= */
+
+.checklist-page {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #493a2b;
+}
+
+.checklist-header {
+  margin-bottom: 28px;
+}
+
+.checklist-page .etiqueta {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #9b8567;
+  margin-bottom: 8px;
+}
+
+.checklist-header h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+  color: #493a2b;
+}
+
+.checklist-header p {
+  color: #887966;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* SELECÇÃO DOS DIAS */
+
+.selecao-dias {
+  background: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #e9e1d5;
+}
+
+.selecao-dias h2 {
+  font-size: 17px;
+  margin: 0 0 16px;
+}
+
+.dias-checklist {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 9px;
+}
+
+.dia-botao {
+  padding: 12px 5px;
+  border: 1px solid #e4ddd1;
+  background: #faf8f4;
+  color: #594936;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.dia-botao:hover {
+  background: #eee5d6;
+}
+
+.dia-botao.dia-activo {
+  background: #493a2b;
+  color: white;
+  border-color: #493a2b;
+}
+
+.dia-botao span {
+  display: block;
+}
+
+/* PROGRESSO */
+
+.progresso-checklist {
+  background: #eae1d1;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.progresso-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.progresso-info h2 {
+  font-size: 21px;
+  margin: 5px 0 0;
+}
+
+.progresso-info strong {
+  font-size: 26px;
+  color: #493a2b;
+}
+
+.barra-progresso {
+  width: 100%;
+  height: 9px;
+  background: #d4c8b5;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.barra-preenchida {
+  height: 100%;
+  background: #72583d;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.progresso-checklist > p {
+  font-size: 12px;
+  color: #786750;
+  margin: 12px 0 0;
+}
+
+/* ACTIVIDADES */
+
+.lista-actividades {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e9e1d5;
+  margin-bottom: 20px;
+}
+
+.lista-actividades h2 {
+  font-size: 20px;
+  margin: 5px 0 20px;
+}
+
+.actividade-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 12px;
+  border-bottom: 1px solid #eee8df;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.actividade-item:last-child {
+  border-bottom: none;
+}
+
+.actividade-item:hover {
+  background: #faf8f4;
+}
+
+.actividade-item input {
+  width: 19px;
+  height: 19px;
+  accent-color: #72583d;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.actividade-item div {
+  flex: 1;
+}
+
+.actividade-item h3 {
+  font-size: 14px;
+  margin: 0 0 5px;
+  color: #493a2b;
+}
+
+.actividade-item p {
+  font-size: 12px;
+  color: #918371;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.actividade-concluida h3 {
+  color: #887966;
+  text-decoration: line-through;
+}
+
+.actividade-item > span {
+  color: #72583d;
+  font-weight: bold;
+}
+
+/* REFLEXÃO */
+
+.reflexao-checklist {
+  background: #eae1d1;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.reflexao-checklist h2 {
+  font-size: 20px;
+  margin: 6px 0 16px;
+}
+
+.reflexao-checklist textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 14px;
+  border: 1px solid #d9cbb8;
+  border-radius: 8px;
+  background: #fffdf9;
+  color: #493a2b;
+  font-family: inherit;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+}
+
+.reflexao-checklist textarea:focus {
+  border-color: #72583d;
+}
+
+.reflexao-checklist > p {
+  font-size: 11px;
+  color: #887966;
+  margin-top: 10px;
+}
+
+/* ADAPTAÇÃO PARA TELEMÓVEIS */
+
+@media (max-width: 600px) {
+  .checklist-page {
+    padding: 18px;
+  }
+
+  .dias-checklist {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .checklist-header h1 {
+    font-size: 25px;
+  }
+
+  .lista-actividades,
+  .selecao-dias,
+  .progresso-checklist,
+  .reflexao-checklist {
+    padding: 17px;
+  }
+}
+
+/* DIÁRIO ESPIRITUAL - MELHORIA DE LEGIBILIDADE */
+
+.diario-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  color: #493a2b;
+}
+
+.diario-header {
+  margin-bottom: 35px;
+}
+
+.diario-header h1 {
+  font-size: 36px;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.diario-header p {
+  font-size: 16px;
+  color: #756653;
+  line-height: 1.7;
+}
+
+.diario-page .etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #927653;
+  margin-bottom: 10px;
+}
+
+.diario-formulario {
+  background: #fff;
+  padding: 35px;
+  border: 1px solid #e5dccf;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.diario-formulario h2,
+.diario-historico h2 {
+  font-size: 25px;
+  margin: 8px 0 25px;
+}
+
+.diario-formulario label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 22px 0 10px;
+}
+
+.diario-formulario input,
+.diario-formulario textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d9cebf;
+  border-radius: 9px;
+  background: #faf8f4;
+  color: #493a2b;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.diario-formulario textarea {
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.diario-formulario input:focus,
+.diario-formulario textarea:focus {
+  border-color: #72583d;
+}
+
+.diario-formulario > button {
+  margin-top: 25px;
+  padding: 15px 26px;
+  background: #493a2b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.diario-historico {
+  background: #eae1d1;
+  padding: 32px;
+  border-radius: 14px;
+}
+
+.diario-vazio {
+  color: #756653;
+  font-size: 15px;
+  padding: 15px 0;
+}
+
+.entrada-diario {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.entrada-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.entrada-cabecalho span {
+  color: #927653;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.entrada-cabecalho button {
+  border: none;
+  background: transparent;
+  color: #93604e;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.entrada-diario h3 {
+  font-size: 17px;
+  margin: 18px 0 8px;
+  color: #72583d;
+}
+
+.entrada-diario p {
+  font-size: 15px;
+  color: #594c3d;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .diario-page {
+    padding: 20px;
+  }
+
+  .diario-header h1 {
+    font-size: 28px;
+  }
+
+  .diario-formulario,
+  .diario-historico {
+    padding: 20px;
+  }
+}
+
+
+/* =================================
+   MURAL DE ORAÇÕES
+================================= */
+
+.oracoes-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  color: #493a2b;
+}
+
+.oracoes-page header {
+  margin-bottom: 35px;
+}
+
+.oracoes-page header h1 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.oracoes-page header p {
+  font-size: 16px;
+  color: #756653;
+  line-height: 1.7;
+}
+
+.oracoes-page .etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #927653;
+  margin-bottom: 10px;
+}
+
+/* FORMULÁRIO */
+
+.oracoes-formulario {
+  background: #fff;
+  padding: 35px;
+  border: 1px solid #e5dccf;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.oracoes-formulario h2,
+.oracoes-lista h2 {
+  font-size: 25px;
+  margin: 8px 0 25px;
+}
+
+.oracoes-formulario label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 22px 0 10px;
+}
+
+.oracoes-formulario input,
+.oracoes-formulario textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #d9cebf;
+  border-radius: 9px;
+  background: #faf8f4;
+  color: #493a2b;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.oracoes-formulario textarea {
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.oracoes-formulario input:focus,
+.oracoes-formulario textarea:focus {
+  border-color: #72583d;
+}
+
+.oracoes-formulario > button {
+  margin-top: 25px;
+  padding: 15px 26px;
+  background: #493a2b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.oracoes-formulario > button:hover {
+  background: #72583d;
+}
+
+/* LISTA DE PEDIDOS */
+
+.oracoes-lista {
+  background: #eae1d1;
+  padding: 32px;
+  border-radius: 14px;
+}
+
+.oracoes-lista > p {
+  font-size: 15px;
+  color: #756653;
+  line-height: 1.7;
+}
+
+.pedido-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e5dccf;
+  margin-bottom: 18px;
+}
+
+.pedido-card h3 {
+  font-size: 19px;
+  color: #493a2b;
+  margin: 0 0 12px;
+}
+
+.pedido-card p {
+  font-size: 15px;
+  color: #756653;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 18px;
+}
+
+.pedido-card > span {
+  display: inline-block;
+  padding: 7px 13px;
+  background: #eee6d8;
+  color: #72583d;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.pedido-card div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pedido-card div button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  background: #493a2b;
+  color: white;
+}
+
+.pedido-card div button:hover {
+  background: #72583d;
+}
+
+.pedido-card div button:last-child {
+  background: #eee6d8;
+  color: #72583d;
+}
+
+.pedido-card div button:last-child:hover {
+  background: #e1d3c0;
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 600px) {
+  .oracoes-page {
+    padding: 20px;
+  }
+
+  .oracoes-page header h1 {
+    font-size: 28px;
+  }
+
+  .oracoes-formulario,
+  .oracoes-lista {
+    padding: 20px;
+  }
+
+  .oracoes-formulario h2,
+  .oracoes-lista h2 {
+    font-size: 21px;
+  }
+}
+
+
+/* =================================
+   PÁGINA INICIAL
+================================= */
+
+.inicio-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  color: #493a2b;
+}
+
+.inicio-hero {
+  background: #eae1d1;
+  padding: 65px 50px;
+  border-radius: 16px;
+  margin-bottom: 25px;
+}
+
+.inicio-page .etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #927653;
+  margin-bottom: 15px;
+}
+
+.inicio-hero h1 {
+  font-size: 42px;
+  margin: 0 0 12px;
+}
+
+.inicio-hero h2 {
+  font-size: 23px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.inicio-hero p {
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 1.9;
+  color: #756653;
+}
+
+.inicio-hero button {
+  margin-top: 20px;
+  padding: 15px 25px;
+  background: #493a2b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.inicio-hero button:hover {
+  background: #72583d;
+}
+
+.inicio-versiculo {
+  background: #fff;
+  border: 1px solid #e5dccf;
+  padding: 35px;
+  border-radius: 14px;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.inicio-versiculo blockquote {
+  font-size: 25px;
+  font-style: italic;
+  color: #493a2b;
+  margin: 20px 0 12px;
+}
+
+.inicio-versiculo p {
+  color: #927653;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inicio-introducao {
+  padding: 25px 5px;
+  margin-bottom: 20px;
+}
+
+.inicio-introducao h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.inicio-introducao p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #756653;
+}
+
+.inicio-cartoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.inicio-card {
+  background: #fff;
+  padding: 25px;
+  border: 1px solid #e5dccf;
+  border-radius: 12px;
+}
+
+.inicio-card span {
+  color: #927653;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inicio-card h3 {
+  font-size: 19px;
+  margin: 15px 0 10px;
+}
+
+.inicio-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #756653;
+}
+
+@media (max-width: 600px) {
+  .inicio-page {
+    padding: 20px;
+  }
+
+  .inicio-hero {
+    padding: 35px 25px;
+  }
+
+  .inicio-hero h1 {
+    font-size: 30px;
+  }
+
+  .inicio-cartoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =================================
+   MEU PROGRESSO
+================================= */
+
+.progresso-page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  color: #493a2b;
+}
+
+.progresso-header {
+  margin-bottom: 30px;
+}
+
+.progresso-header h1 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.progresso-header p {
+  font-size: 16px;
+  color: #756653;
+  line-height: 1.7;
+}
+
+.progresso-page .etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #927653;
+  margin-bottom: 12px;
+}
+
+/* PROGRESSO GERAL */
+
+.progresso-geral {
+  background: #eae1d1;
+  padding: 32px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.progresso-percentagem {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.progresso-percentagem h2 {
+  font-size: 48px;
+  margin: 0;
+}
+
+.progresso-percentagem span {
+  font-size: 15px;
+  color: #756653;
+}
+
+.progresso-geral .barra-progresso {
+  width: 100%;
+  height: 12px;
+  background: #d4c7b3;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progresso-geral .barra-preenchida {
+  height: 100%;
+  background: #72583d;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.progresso-geral > p {
+  font-size: 14px;
+  color: #756653;
+}
+
+/* ESTATÍSTICAS */
+
+.progresso-estatisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.estatistica-card {
+  background: #fff;
+  border: 1px solid #e5dccf;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.estatistica-card h2 {
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.estatistica-card p {
+  font-size: 13px;
+  color: #756653;
+}
+
+/* LISTA DOS 21 DIAS */
+
+.progresso-dias {
+  background: #fff;
+  border: 1px solid #e5dccf;
+  padding: 30px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.progresso-dias h2 {
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+
+.progresso-lista-dias {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.progresso-dia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid #e9e1d5;
+  border-radius: 9px;
+}
+
+.progresso-dia > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progresso-dia strong {
+  font-size: 14px;
+}
+
+.progresso-dia span {
+  font-size: 12px;
+  color: #887966;
+}
+
+.dia-indicador {
+  font-size: 13px;
+  font-weight: 700;
+  color: #72583d;
+  background: #eee6d8;
+  padding: 9px;
+  border-radius: 50%;
+  min-width: 38px;
+  text-align: center;
+}
+
+/* MENSAGEM FINAL */
+
+.mensagem-progresso {
+  background: #eae1d1;
+  padding: 30px;
+  border-radius: 14px;
+}
+
+.mensagem-progresso h2 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.mensagem-progresso p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #756653;
+}
+
+.mensagem-progresso > span:last-child {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #72583d;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 650px) {
+  .progresso-page {
+    padding: 20px;
+  }
+
+  .progresso-header h1 {
+    font-size: 28px;
+  }
+
+  .progresso-estatisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .progresso-lista-dias {
+    grid-template-columns: 1fr;
+  }
+
+  .progresso-geral,
+  .progresso-dias,
+  .mensagem-progresso {
+    padding: 20px;
+  }
+}
